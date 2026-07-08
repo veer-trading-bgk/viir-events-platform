@@ -3,6 +3,22 @@ import { getAuthService } from "@/lib/services";
 import { successResponse, parseJsonBody, logRequest, handleApiError, getClientIp } from "@/lib/api";
 import { setAuthCookies } from "@/lib/auth/cookies";
 import { adminLoginSchema } from "@/lib/validation";
+import { isAppError } from "@/lib/errors";
+
+/** Recursively expands an Error (and any `.cause` chain) into a plain, JSON-serializable object
+ *  — Error's own properties (message, stack) are non-enumerable, so JSON.stringify(error) alone
+ *  would otherwise log "{}" and lose everything. */
+function serializeError(value: unknown): unknown {
+  if (value instanceof Error) {
+    return {
+      name: value.name,
+      message: value.message,
+      stack: value.stack,
+      ...(value.cause !== undefined ? { cause: serializeError(value.cause) } : {}),
+    };
+  }
+  return value;
+}
 
 /**
  * POST /api/auth/login — the only unauthenticated admin endpoint. Rate-limited by IP and by
@@ -33,6 +49,14 @@ export async function POST(request: NextRequest) {
 
     return response;
   } catch (error) {
+    // AppError (invalid credentials, lockout, validation, etc.) is an expected, already-classified
+    // failure with its own status code — not the unhandled path that falls through to a 500 below.
+    if (!isAppError(error)) {
+      console.error(
+        "Unhandled exception in POST /api/auth/login:",
+        JSON.stringify(serializeError(error))
+      );
+    }
     return handleApiError(error);
   }
 }
