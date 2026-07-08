@@ -28,11 +28,11 @@ export default async function RootPage() {
   const settings = await getPublicSiteSettings();
 
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white">
+    <div className="theme-signal flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader siteName={settings?.siteName ?? "Viir Trading"} />
       <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
         <h1 className="font-display text-2xl font-bold">No events are open for registration right now</h1>
-        <p className="text-neutral-400">Please check back soon.</p>
+        <p className="text-muted-foreground">Please check back soon.</p>
       </div>
       <SiteFooter settings={settings} />
     </div>

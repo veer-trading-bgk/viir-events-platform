@@ -147,11 +147,11 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
 
   if (!registrationsOpen) {
     return (
-      <div id="register" className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
-        <h2 className="font-display text-xl font-semibold text-white">
+      <div id="register" className="rounded-2xl border border-border bg-card p-8 text-center">
+        <h2 className="font-display text-xl font-semibold text-foreground">
           {!seatsAvailable ? "This event is full" : "Registration is closed"}
         </h2>
-        <p className="mt-2 text-neutral-400">
+        <p className="mt-2 text-muted-foreground">
           {!seatsAvailable
             ? "All seats for this event have been claimed. Check back for future sessions."
             : "This event is no longer accepting new registrations."}
@@ -165,11 +165,11 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
       id="register"
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+      className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.35)] sm:p-8"
     >
       <div>
-        <h2 className="font-display text-2xl font-semibold text-white">Reserve your seat</h2>
-        <p className="mt-1 text-sm text-neutral-400">
+        <h2 className="font-display text-2xl font-semibold text-foreground">Reserve your seat</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
           {event.isFree
             ? "Free to attend."
             : event.priceAmount !== null
@@ -179,13 +179,13 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
       </div>
 
       {submitError && (
-        <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-red-300">
+        <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {submitError}
         </p>
       )}
 
       <div className="space-y-2">
-        <Label htmlFor="reg-name" className="text-neutral-200">
+        <Label htmlFor="reg-name" className="text-foreground">
           Full name
         </Label>
         <Input
@@ -198,14 +198,14 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
           aria-describedby={fieldErrors.name ? "reg-name-error" : undefined}
         />
         {fieldErrors.name && (
-          <p id="reg-name-error" className="text-sm text-red-400">
+          <p id="reg-name-error" className="text-sm text-destructive">
             {fieldErrors.name}
           </p>
         )}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="reg-email" className="text-neutral-200">
+        <Label htmlFor="reg-email" className="text-foreground">
           Email address
         </Label>
         <Input
@@ -218,14 +218,14 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
           aria-describedby={fieldErrors.email ? "reg-email-error" : undefined}
         />
         {fieldErrors.email && (
-          <p id="reg-email-error" className="text-sm text-red-400">
+          <p id="reg-email-error" className="text-sm text-destructive">
             {fieldErrors.email}
           </p>
         )}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="reg-phone" className="text-neutral-200">
+        <Label htmlFor="reg-phone" className="text-foreground">
           Phone number
         </Label>
         <Input
@@ -240,14 +240,14 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
           aria-describedby={fieldErrors.phone ? "reg-phone-error" : undefined}
         />
         {fieldErrors.phone && (
-          <p id="reg-phone-error" className="text-sm text-red-400">
+          <p id="reg-phone-error" className="text-sm text-destructive">
             {fieldErrors.phone}
           </p>
         )}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="reg-city" className="text-neutral-200">
+        <Label htmlFor="reg-city" className="text-foreground">
           City
         </Label>
         <Input
@@ -259,7 +259,7 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
           aria-describedby={fieldErrors.city ? "reg-city-error" : undefined}
         />
         {fieldErrors.city && (
-          <p id="reg-city-error" className="text-sm text-red-400">
+          <p id="reg-city-error" className="text-sm text-destructive">
             {fieldErrors.city}
           </p>
         )}
@@ -270,7 +270,7 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
         const error = fieldErrors[`question_${question.id}`];
         return (
           <div key={question.id} className="space-y-2">
-            <Label htmlFor={`reg-q-${question.id}`} className="text-neutral-200">
+            <Label htmlFor={`reg-q-${question.id}`} className="text-foreground">
               {question.label}
               {question.required && <span aria-hidden="true"> *</span>}
             </Label>
@@ -308,7 +308,7 @@ export function RegistrationPanel({ event, onRegistered }: RegistrationPanelProp
               />
             )}
             {error && (
-              <p id={errorId} className="text-sm text-red-400">
+              <p id={errorId} className="text-sm text-destructive">
                 {error}
               </p>
             )}

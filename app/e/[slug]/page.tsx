@@ -69,12 +69,12 @@ export default async function EventLandingPage({ params }: EventPageProps) {
   if (lookup.status === "cancelled") {
     const { gaId, gtmId } = resolveAnalyticsConfig(settings);
     return (
-      <div className="flex min-h-screen flex-col bg-black text-white">
+      <div className="theme-signal flex min-h-screen flex-col bg-background text-foreground">
         <AnalyticsProvider gaId={gaId} gtmId={gtmId} />
         <SiteHeader siteName={settings?.siteName ?? "Viir Trading"} />
         <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
           <h1 className="font-display text-2xl font-bold">This event has been cancelled</h1>
-          <p className="text-neutral-400">Please check back for future sessions.</p>
+          <p className="text-muted-foreground">Please check back for future sessions.</p>
         </div>
         <SiteFooter settings={settings} />
       </div>
@@ -90,7 +90,7 @@ export default async function EventLandingPage({ params }: EventPageProps) {
   const { gaId, gtmId } = resolveAnalyticsConfig(settings);
 
   return (
-    <div className="min-h-screen bg-black pb-24 md:pb-0">
+    <div className="theme-signal min-h-screen bg-background text-foreground pb-24 md:pb-0">
       <AnalyticsProvider gaId={gaId} gtmId={gtmId} />
       <ViewEventTracker eventId={event.id} eventTitle={event.title} eventTypeKey={event.eventTypeKey} />
       <EventJsonLd event={event} url={url} />

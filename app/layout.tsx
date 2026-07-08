@@ -1,6 +1,6 @@
 import type React from "react";
 import "@/styles/globals.css";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
 import Script from "next/script";
@@ -11,10 +11,10 @@ import { getSiteUrl } from "@/lib/site-url";
 // uses `font-serif` or the plain `font-sans` utility — `<html>` already sets Inter directly) —
 // dropped as dead font weight rather than shipped unused on every page load.
 const inter = Inter({ subsets: ["latin"] });
-const montserrat = Montserrat({
+const sora = Sora({
   subsets: ["latin"],
   weight: ["700"],
-  variable: "--font-montserrat",
+  variable: "--font-sora",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.className} ${montserrat.variable}`}
+      className={`${inter.className} ${sora.variable}`}
     >
       <head>
         {/* ── Meta Pixel — single init, no duplicate ── */}

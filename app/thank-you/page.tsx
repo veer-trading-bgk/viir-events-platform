@@ -56,7 +56,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
   const { gaId, gtmId } = resolveAnalyticsConfig(settings);
 
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white">
+    <div className="theme-signal flex min-h-screen flex-col bg-background text-foreground">
       <AnalyticsProvider gaId={gaId} gtmId={gtmId} />
       <SiteHeader siteName={settings?.siteName ?? "Viir Trading"} />
 
@@ -66,32 +66,32 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
             <CheckCircle2 className="h-9 w-9 text-primary" aria-hidden="true" />
           </div>
           <h1 className="font-display text-3xl font-bold">You're registered!</h1>
-          <p className="max-w-md text-neutral-400">
-            You're confirmed for <span className="font-medium text-white">{event.title}</span>.
+          <p className="max-w-md text-muted-foreground">
+            You're confirmed for <span className="font-medium text-foreground">{event.title}</span>.
           </p>
         </div>
 
-        <div className="mt-10 space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <div className="mt-10 space-y-3 rounded-2xl border border-border bg-card p-6">
           <div className="flex justify-between text-sm">
-            <span className="text-neutral-400">Date</span>
-            <span className="font-medium text-white">{dateLabel}</span>
+            <span className="text-muted-foreground">Date</span>
+            <span className="font-medium text-foreground">{dateLabel}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-neutral-400">Time</span>
-            <span className="font-medium text-white">
+            <span className="text-muted-foreground">Time</span>
+            <span className="font-medium text-foreground">
               {timeLabel} ({offsetLabel})
             </span>
           </div>
           {venueLabel && (
             <div className="flex justify-between text-sm">
-              <span className="text-neutral-400">{event.venue?.type === "online" ? "Online via" : "Venue"}</span>
-              <span className="font-medium text-white">{venueLabel}</span>
+              <span className="text-muted-foreground">{event.venue?.type === "online" ? "Online via" : "Venue"}</span>
+              <span className="font-medium text-foreground">{venueLabel}</span>
             </div>
           )}
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Button asChild variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/10">
+          <Button asChild variant="outline" className="border-border bg-transparent text-foreground hover:bg-secondary">
             <TrackedLink
               href={`/api/calendar/${event.slug}`}
               download
@@ -102,7 +102,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
               Download .ics
             </TrackedLink>
           </Button>
-          <Button asChild variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/10">
+          <Button asChild variant="outline" className="border-border bg-transparent text-foreground hover:bg-secondary">
             <TrackedLink
               href={googleCalendarUrl}
               target="_blank"
@@ -116,16 +116,16 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
           </Button>
         </div>
 
-        <div className="mt-8 flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <div className="mt-8 flex gap-3 rounded-2xl border border-border bg-card p-6">
           <MessageCircle className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-          <p className="text-sm leading-relaxed text-neutral-300">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             We'll send your joining instructions to the WhatsApp number you registered with closer to the event.
           </p>
         </div>
 
         <div className="mt-8 space-y-3">
-          <h2 className="font-display text-lg font-semibold text-white">Next steps</h2>
-          <ul className="space-y-2 text-sm text-neutral-300">
+          <h2 className="font-display text-lg font-semibold text-foreground">Next steps</h2>
+          <ul className="space-y-2 text-sm text-muted-foreground">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               Save the date to your calendar using the buttons above.

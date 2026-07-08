@@ -19,7 +19,7 @@ export function SpeakersSection({ speakers }: { speakers: Speaker[] }) {
       aria-labelledby="speaker-heading"
       className="mx-auto max-w-3xl px-4 py-16 sm:px-6"
     >
-      <h2 id="speaker-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">
+      <h2 id="speaker-heading" className="font-display text-2xl font-bold text-foreground sm:text-3xl">
         {speakers.length > 1 ? "Your speakers" : "Your speaker"}
       </h2>
       <div className="mt-8 space-y-8">
@@ -36,7 +36,7 @@ export function SpeakersSection({ speakers }: { speakers: Speaker[] }) {
             ) : (
               <div
                 aria-hidden="true"
-                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-primary/40 bg-white/[0.03] font-display text-2xl font-semibold text-primary"
+                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-primary/40 bg-secondary font-display text-2xl font-semibold text-primary"
               >
                 {speaker.name
                   .split(" ")
@@ -46,11 +46,11 @@ export function SpeakersSection({ speakers }: { speakers: Speaker[] }) {
               </div>
             )}
             <div className="space-y-2">
-              <h3 className="font-display text-lg font-semibold text-white">{speaker.name}</h3>
+              <h3 className="font-display text-lg font-semibold text-foreground">{speaker.name}</h3>
               {speaker.credentials.length > 0 && (
                 <p className="text-sm font-medium text-primary">{speaker.credentials.join(" · ")}</p>
               )}
-              {speaker.bio && <p className="text-sm leading-relaxed text-neutral-300">{speaker.bio}</p>}
+              {speaker.bio && <p className="text-sm leading-relaxed text-muted-foreground">{speaker.bio}</p>}
               {Object.keys(speaker.socialLinks).length > 0 && (
                 <div className="flex gap-3 pt-1">
                   {(Object.entries(speaker.socialLinks) as [keyof typeof SOCIAL_ICONS, string][]).map(
@@ -63,7 +63,7 @@ export function SpeakersSection({ speakers }: { speakers: Speaker[] }) {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-neutral-400 transition-colors hover:text-primary"
+                          className="text-muted-foreground transition-colors hover:text-primary"
                           aria-label={`${speaker.name} on ${platform}`}
                           eventName={ANALYTICS_EVENT.OUTBOUND_CLICK}
                           eventParams={{ destination: "speaker_social", platform }}

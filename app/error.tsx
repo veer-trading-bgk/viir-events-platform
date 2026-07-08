@@ -14,9 +14,9 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-black px-4 text-center text-white">
+    <div className="theme-signal flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center text-foreground">
       <h1 className="font-display text-2xl font-bold">Something went wrong</h1>
-      <p className="max-w-md text-neutral-400">
+      <p className="max-w-md text-muted-foreground">
         We hit an unexpected error loading this page. Please try again — if the problem
         continues, come back a little later.
       </p>
@@ -28,7 +28,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         >
           Try again
         </button>
-        <Link href="/" className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white">
+        <Link href="/" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground">
           Back to home
         </Link>
       </div>
